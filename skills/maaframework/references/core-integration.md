@@ -77,7 +77,8 @@ if (await tskr.post_task('Task1').wait().success) {
 | MacOS | macOS 14+ | `MacOSController(...)` |
 | PlayCover | macOS | `PlayCoverController(address, uuid)` |
 | Gamepad | Windows | `GamepadController(hwnd, type, screencap)` — needs ViGEm driver |
-| WlRoots | Linux | `WlRootsController(socket_path)` |
+| Linux | Linux | `LinuxController(config)` — config JSON with `screencap_method`/`input_method` (Wlr/PipeWire screencap; Wlr/UInput/Libei input) plus method-specific fields (`wlr_socket_path`, `pw_socket_fd`/`pw_node_id`, `eis_socket_path`, `use_win32_vk_code`). Legacy `WlRootsController(socket_path)` still exists as a compat wrapper |
+| AndroidNative | Android | `AndroidNativeController(config)` — on-device native control unit, multi-touch via `contact` (0–15) |
 | Custom | Any | `CustomController(callbacks)` |
 | Debug | Any | `DbgController(image_path)` — for testing |
 

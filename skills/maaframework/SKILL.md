@@ -3,11 +3,11 @@ name: maaframework
 description: Building automation pipelines with MaaFramework — JSON-based task pipelines with image/OCR recognition, multi-platform input control, and custom logic via Python/NodeJS agents
 metadata:
   author: kutius
-  version: "2026.4.16"
+  version: "2026.8.18"
   source: Generated from https://github.com/MaaXYZ/MaaFramework
 ---
 
-> The skill is based on MaaFramework v5.x, generated at 2026-04-16.
+> The skill is based on MaaFramework v5.x (v5.12.3, docs at commit 107ee77), updated at 2026-08-18.
 
 MaaFramework (MaaFW) is a framework for automating tasks on mobile and desktop applications. It combines JSON-defined task pipelines with image recognition, OCR, neural network detection, and platform-specific input simulation. Supports Android (ADB), Windows (Win32), macOS, Linux (Wayland), gamepads, and more.
 

@@ -37,7 +37,7 @@ skills/
 
 ## Source
 
-Generated from [MaaFramework](https://github.com/MaaXYZ/MaaFramework) documentation (v5.x), 2026-04-16.
+Generated from [MaaFramework](https://github.com/MaaXYZ/MaaFramework) documentation (v5.x), last synced 2026-08-18 (v5.12.3, commit 107ee77).
 
 ## License
 
