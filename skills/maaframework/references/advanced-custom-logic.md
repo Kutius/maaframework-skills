@@ -5,7 +5,9 @@ description: Custom recognition and action — extending pipelines with Python/N
 
 # Custom Recognition & Action
 
-MaaFW allows extending pipelines with custom code through the Agent system, which runs custom logic in a separate process.
+MaaFW allows extending pipelines with custom code through the Agent system, which runs custom logic in a separate process. Two roles: the **AgentServer** registers and executes your custom recognition/action code (this is what "Agent" usually refers to); the **AgentClient** lives inside the UI, forwards custom-node calls to the server, and brings results back to the main flow. This isolation keeps custom logic failures from crashing the framework, allows independent iteration, and supports any language.
+
+Custom code can also be registered directly through a UI instead of an Agent — see the specific UI's manual; the Agent path is the recommended one.
 
 ## Pipeline Configuration
 
@@ -111,5 +113,6 @@ The Client auto-connects to the Agent process and routes custom recognition/acti
 <!--
 Source references:
 - docs/en_us/1.1-QuickStarted.md (Approach 2)
+- docs/en_us/1.3-Custom&Agent.md
 - docs/en_us/NodeJS/J1.2-Custom Recognition and Action.md
 -->

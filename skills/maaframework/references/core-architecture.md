@@ -7,6 +7,8 @@ description: MaaFramework architecture, core concepts, and key terminology for b
 
 MaaFramework (MaaFW) is a framework for building automated task pipelines for mobile and desktop applications. It provides image recognition, text recognition, and input simulation across multiple platforms.
 
+A MaaFW-based project typically consists of four parts: the **MaaFramework core** (executes tasks), the **project resource** (defines the concrete logic), an optional **agent** (extends with custom logic), and a **UI** (reads resources via the ProjectInterface protocol and drives the core). Most development time is spent writing project resources; with a correct `interface.json`, community general-purpose UIs can run the project directly. Community skills, pipelines, and modules are shared on [MaaHub](https://hub.maafw.com).
+
 ## Key Concepts
 
 - **Node**: A single unit in a pipeline — a JSON object conforming to the Pipeline protocol. Contains recognition algorithm, action, and next-node references.
@@ -16,7 +18,8 @@ MaaFramework (MaaFW) is a framework for building automated task pipelines for mo
 - **Bundle**: A resource folder containing `pipeline/`, `model/`, `image/` subfolders.
 - **Resource**: A collection of Bundles loaded in order. Later bundles override earlier ones with the same node names.
 - **PI (ProjectInterface)**: A standardized `interface.json` that declares project structure for general UI tools.
-- **Agent**: A separate process for CustomRecognition/CustomAction, enabling cross-language logic (e.g., C# GUI + Python custom logic).
+- **Agent**: A separate process for CustomRecognition/CustomAction, enabling cross-language logic (e.g., C# GUI + Python custom logic). The **AgentServer** hosts your custom code; the **AgentClient** (part of the UI) forwards custom-node calls to it and returns results to the main flow. In community usage, "Agent" usually means the AgentServer.
+- **UI**: The visualization/interaction layer. Builds its configuration from `interface.json` and passes resources to the MaaFW core as needed.
 
 ## Resource Structure
 

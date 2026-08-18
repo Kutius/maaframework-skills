@@ -69,11 +69,11 @@ enter node → pre_wait_freezes → pre_delay → action
 | `recognition` | string | `DirectHit` | Recognition algorithm type |
 | `action` | string | `DoNothing` | Action to execute |
 | `next` | list | `[]` | Next nodes to try (supports `[JumpBack]`, `[Anchor]` prefixes) |
-| `on_error` | list | `[]` | Nodes to execute on failure |
+| `on_error` | list | `[]` | Nodes to execute when this node's `next` recognition times out or its action fails |
 | `enabled` | bool | `true` | Whether this node is active |
 | `max_hit` | uint | UINT_MAX | Max times this node can be matched |
 | `rate_limit` | uint | 1000 | Min ms per recognition round |
-| `timeout` | int | 20000 | Ms to wait for `next` list match (-1 = infinite) |
+| `timeout` | int | 20000 | Ms to wait for **this node's** `next` list match (-1 = infinite). To adjust how long a node's own recognition is waited for, tune the **previous** node's `timeout`/`on_error`, not the current node's |
 | `pre_delay` | uint | 200 | Ms delay before action |
 | `post_delay` | uint | 200 | Ms delay after action |
 | `pre_wait_freezes` | uint/obj | 0 | Ms to wait for screen stability before action |
